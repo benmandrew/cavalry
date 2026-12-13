@@ -32,7 +32,10 @@ There's no per-test filter wired up; `dune runtest` runs the whole
 fixtures in `test/`. CI (`.github/workflows/`) provisions Z3 4.16.0, then runs
 `why3 config detect`, `dune build @fmt`, `dune build`, `dune build @runtest`,
 and `dune build @doc`, plus a step that `cav verify`s every README example, and
-a `snippets` job. Note Z3 diverges on nonlinear integer div/mod goals (e.g.
+a `snippets` job. On a push to `main`, a `site-bundle` job packs the `docs` and
+`web` jobs' output into a release asset that benmandrew.com embeds; its layout
+and URLs are a contract with the site, described in @.github/SITE-BUNDLE.md.
+Note Z3 diverges on nonlinear integer div/mod goals (e.g.
 deriving `q = x / y` from a `x = q*y + r` loop invariant); prefer the
 multiplicative postcondition. `cav verify --timeout` (default 10s) bounds each
 obligation so such a goal reports a failure instead of hanging.
